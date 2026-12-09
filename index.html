@@ -53,6 +53,16 @@ h2{font:600 23px/1.2 "Cormorant Garamond",Georgia,serif;margin:0 0 10px 6px}
 .row:hover{background:#222626}
 .row:active{background:#2c3131}
 .row:focus-visible{outline:2px solid var(--peach);outline-offset:-4px;background:#222626}
+/* Подсветка выбранной ссылки */
+.row.is-selected{
+  background:rgba(246,223,215,.16);
+  box-shadow:inset 0 0 0 2px var(--peach),inset 0 0 18px rgba(246,223,215,.10);
+}
+.row.is-selected .ic{
+  background:rgba(246,223,215,.16);
+  box-shadow:0 0 14px rgba(246,223,215,.22);
+}
+
 .ic{flex:none;display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--peach);border-radius:50%}
 .ic svg{width:22px;height:22px}
 svg{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
@@ -211,6 +221,16 @@ footer{text-align:center;padding:18px 20px 40px;font-size:12px;color:#2a3030;let
       window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
     });
   }
+
+  // Подсветка последней выбранной ссылки
+  document.querySelectorAll('main .row').forEach(link => {
+    link.addEventListener('click', () => {
+      document.querySelectorAll('main .row.is-selected').forEach(selected => {
+        selected.classList.remove('is-selected');
+      });
+      link.classList.add('is-selected');
+    });
+  });
 
   // Поделиться страницей: системное меню на телефонах, копирование ссылки в остальных случаях
   const shareButton = document.getElementById('shareButton');
